@@ -52,3 +52,7 @@ im LocalJobRunner-Modus mit HDFS erfolgreich getestet.
 
 Die Ausgabedaten entsprechen den erwarteten Key-Value-Paaren.
 Der Funktionstest wurde erfolgreich abgeschlossen.
+
+### Screenshot des Funktionstests
+
+![Erfolgreicher Mapper-Test unter Hadoop mit HDFS](screenshots/mapper-test-success.png)
