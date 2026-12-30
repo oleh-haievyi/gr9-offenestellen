@@ -2,20 +2,26 @@ package at.fhj;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.Mapper;
 
-/**
- * Job 1, Map: liest eine CSV-Zeile
- * (Datum;RGSCode;RGSName;Berufscode;Berufsbezeichnung;Offene Stellen),
- * verwirft Wien (RGSCode 9*) und schreibt (Jahr-Monat, Berufscode).
- */
-public class DistinctMapClass extends Mapper<LongWritable, Text, Text, Text> {
+public class DistinctMapClass
+        extends Mapper<LongWritable, Text, Text, Text> {
 
-    /** eigene Zaehler, sie erscheinen am Ende des Jobs in der Ausgabe */
-    enum Zeilen { KOPFZEILE, UNGUELTIG, WIEN_IGNORIERT, LAND_VERWENDET }
+    enum Zeilen {
+        KOPFZEILE, UNGUELTIG, WIEN_IGNORIERT, LAND_VERWENDET
+    }
+
+    private static final DateTimeFormatter DATE_FORMAT =
+            DateTimeFormatter.ofPattern("dd.MM.uuuu")
+                    .withResolverStyle(ResolverStyle.STRICT);
 
     private final Text yearMonth = new Text();
     private final Text jobCode = new Text();
@@ -23,32 +29,45 @@ public class DistinctMapClass extends Mapper<LongWritable, Text, Text, Text> {
     @Override
     protected void map(LongWritable key, Text value, Context context)
             throws IOException, InterruptedException {
-        // Die Datei ist in ISO-8859-1 kodiert, Text.toString() wuerde UTF-8 annehmen
-        String line = new String(value.getBytes(), 0, value.getLength(), StandardCharsets.ISO_8859_1);
 
-        if (line.startsWith("Datum;")) {
+        String line = new String(value.getBytes(), 0,
+                value.getLength(), StandardCharsets.ISO_8859_1);
+
+        // Kopfzeile ignorieren
+        if (line.startsWith("Datum;")
+                || line.startsWith("\u00EF\u00BB\u00BFDatum;")) {
             context.getCounter(Zeilen.KOPFZEILE).increment(1);
             return;
         }
 
         String[] f = line.split(";", -1);
+
+        // Ungültige Datensätze ignorieren
         if (f.length != 6
-                || !f[0].matches("\\d{2}\\.\\d{2}\\.\\d{4}")
-                || !f[1].matches("\\d+")
-                || !f[3].matches("\\d+")) {
+                || !f[1].trim().matches("\\d+")
+                || !f[3].trim().matches("\\d+")) {
             context.getCounter(Zeilen.UNGUELTIG).increment(1);
             return;
         }
 
-        if (f[1].startsWith("9")) {
+        // Wien ausschließen
+        if (f[1].trim().startsWith("9")) {
             context.getCounter(Zeilen.WIEN_IGNORIERT).increment(1);
             return;
         }
 
-        // 31.01.2019 -> 2019-01 (so ist die Textsortierung zugleich chronologisch)
-        yearMonth.set(f[0].substring(6) + "-" + f[0].substring(3, 5));
-        jobCode.set(f[3]);
-        context.getCounter(Zeilen.LAND_VERWENDET).increment(1);
-        context.write(yearMonth, jobCode);
+        try {
+            // Datum prüfen und Jahr-Monat extrahieren
+            LocalDate date = LocalDate.parse(f[0].trim(), DATE_FORMAT);
+
+            yearMonth.set(YearMonth.from(date).toString());
+            jobCode.set(f[3].trim());
+
+            context.getCounter(Zeilen.LAND_VERWENDET).increment(1);
+            context.write(yearMonth, jobCode);
+
+        } catch (DateTimeParseException e) {
+            context.getCounter(Zeilen.UNGUELTIG).increment(1);
+        }
     }
 }
