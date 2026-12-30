@@ -37,3 +37,18 @@ Die Überprüfung des erzeugten Bytecodes ergab Major Version 55.
 
 Die vollständige funktionale Überprüfung erfolgt nach der
 Integration mit dem Reducer und Driver.
+
+## Funktionstest auf der FH-VM
+
+Der Mapper wurde mit einem Map-only Job unter Hadoop 3.5.0
+im LocalJobRunner-Modus mit HDFS erfolgreich getestet.
+
+| Counter | Erwartet | Erhalten |
+|---|---:|---:|
+| Map input records | 13 | 13 |
+| Map output records | 9 | 9 |
+| InvalidRows | 1 | 1 |
+| ViennaRows | 2 | 2 |
+
+Die Ausgabedaten entsprechen den erwarteten Key-Value-Paaren.
+Der Funktionstest wurde erfolgreich abgeschlossen.
