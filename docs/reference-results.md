@@ -32,3 +32,27 @@ mit den Hadoop-MapReduce-Ergebnissen unabhängig ermittelt.
 
 Die Werte dienen als Referenz für die späteren
 Integrationstests und sind noch keine Hadoop-Ausgabe.
+
+## Testdatensatz
+
+Datei: `src/test/resources/offene_stellen_test.csv`
+
+Der Testdatensatz enthält 12 Datensätze:
+
+- 9 gültige Datensätze außerhalb von Wien
+- 2 Datensätze aus Wien
+- 1 Datensatz mit ungültigem Datum
+
+### Erwartete Ergebnisse
+
+| Zeitraum | Unterschiedliche Berufe |
+|---|---:|
+| 2020-01 | 3 |
+| 2019-01 | 2 |
+| 2020-02 | 2 |
+| 2019-02 | 1 |
+
+| Monat | Durchschnitt |
+|---|---:|
+| Januar | 2.5 |
+| Februar | 1.5 |
