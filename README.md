@@ -56,3 +56,17 @@ der einzelnen Komponenten ergänzt.
 ## Ergebnisse
 
 Werden nach der Ausführung und Überprüfung der MapReduce-Jobs ergänzt.
+
+## Funktionstest und Build
+
+### Erfolgreicher Mapper-Test
+
+![Mapper-Test](docs/screenshots/mapper-test-success.png)
+
+### Erfolgreicher Gradle-Build
+
+![Gradle-Build](docs/screenshots/build-success.png)
+
+### Java-11-Kompatibilität und JAR-Verifikation
+
+![JAR-Verifikation](docs/screenshots/jar-verification.png)
