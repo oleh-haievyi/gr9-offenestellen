@@ -109,7 +109,7 @@ scp bigdata:/tmp/output_yearmonth.txt bigdata:/tmp/output_month.txt .
 
 ## 8 Bericht fertig machen
 
-In `Bericht_Gruppenarbeit1.docx` die **gelb markierten** Stellen bearbeiten: Screenshots einfügen und den KI-Hinweis so anpassen, dass er stimmt.
+Der fertige Gruppenbericht befindet sich in `doku/Bericht_Gruppenarbeit1.pdf`.
 
 ## 9 Abgabe-ZIP bauen
 
@@ -121,7 +121,7 @@ copy jar\OffeneStellen-1.0.jar abgabe\   # bei geändertem Code: build\libs\Offe
 copy output_yearmonth.txt abgabe\
 copy output_month.txt abgabe\
 copy doku\namen.txt abgabe\
-copy doku\Bericht_Gruppenarbeit1.docx abgabe\
+copy doku\Bericht_Gruppenarbeit1.pdf abgabe\
 Compress-Archive -Force -Path src,gradle,build.gradle,settings.gradle,gradlew,gradlew.bat,abgabe -DestinationPath Gruppenarbeit1_OffeneStellen3.zip
 ```
 
