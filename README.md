@@ -8,7 +8,7 @@ Big Data – Gruppenprojekt 1 (MapReduce)
 Ziel des Projekts ist es, mithilfe von Hadoop MapReduce zu ermitteln,
 in welchen Monaten es außerhalb von Wien die größte Vielfalt an Berufen gibt.
 
-Als Datengrundlage dient die Datei `offene_stellen.csv`.
+Als Datengrundlage dient die Datei `data/offene_stellen.csv` aus dem [BigData-Kursrepository](https://github.com/Woberegger/BigData).
 
 - Datensätze aus Wien (RGSCode beginnt mit 9) werden ignoriert.
 - Jahr, Monat und Berufscode werden aus den Daten extrahiert.

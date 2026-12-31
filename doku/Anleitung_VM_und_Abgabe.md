@@ -107,32 +107,21 @@ Windows (IntelliJ-Terminal, im Projektordner):
 scp bigdata:/tmp/output_yearmonth.txt bigdata:/tmp/output_month.txt .
 ```
 
-## 8 Bericht fertig machen
+## 8 Gruppenbericht
 
 Der fertige Gruppenbericht befindet sich in `doku/Bericht_Gruppenarbeit1.pdf`.
 
-## 9 Abgabe-ZIP bauen
+## 9 Abgabe-ZIP erstellen
 
 Im Projektordner:
 
-```powershell
-mkdir abgabe
-copy jar\OffeneStellen-1.0.jar abgabe\   # bei geändertem Code: build\libs\OffeneStellen-1.0.jar
-copy output_yearmonth.txt abgabe\
-copy output_month.txt abgabe\
-copy doku\namen.txt abgabe\
-copy doku\Bericht_Gruppenarbeit1.pdf abgabe\
-Compress-Archive -Force -Path src,gradle,build.gradle,settings.gradle,gradlew,gradlew.bat,abgabe -DestinationPath Gruppenarbeit1_OffeneStellen3.zip
+```bash
+git archive --format=zip --prefix=gr9-offenestellen/ -o ../AbgabeTeam9.zip HEAD
 ```
 
-Checkliste:
+Das ZIP-Archiv enthält die vollständige, versionierte Projektstruktur.
 
-- [ ] Java-Klassen (`src`) und Build-Files
-- [ ] JAR (Java 11)
-- [ ] beide Output-Dateien
-- [ ] `namen.txt` mit allen Namen
-- [ ] Bericht mit Aufgabenbeschreibung und Lösungsweg, nichts mehr gelb
-- [ ] nur **eine** Person lädt hoch
+Nur eine Person lädt das Archiv in Moodle hoch.
 
 ## Mögliche Rückfragen vom Professor
 

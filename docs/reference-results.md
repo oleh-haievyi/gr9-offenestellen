@@ -1,7 +1,6 @@
 # Referenzergebnisse
 
-Die folgenden Werte wurden für den späteren Vergleich
-mit den Hadoop-MapReduce-Ergebnissen unabhängig ermittelt.
+Die folgenden Werte wurden unabhängig ermittelt und mit den Hadoop-MapReduce-Ergebnissen verglichen.
 
 ## Jahr und Monat – Top 5
 
@@ -30,8 +29,7 @@ mit den Hadoop-MapReduce-Ergebnissen unabhängig ermittelt.
 | April | 347.75 |
 | Dezember | 347.33 |
 
-Die Werte dienen als Referenz für die späteren
-Integrationstests und sind noch keine Hadoop-Ausgabe.
+Die Referenzwerte stimmen mit den tatsächlichen Hadoop-Ausgaben überein.
 
 ## Testdatensatz
 
