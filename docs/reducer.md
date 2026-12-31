@@ -15,7 +15,7 @@ Dieser Teil der MapReduce-Pipeline umfasst die Zählung der distinkten Berufscod
 
 ## Wichtige Designentscheidungen
 
-* **Warum `HashSet` in `DistinctReduceClass`?** Pro Monat gibt es maximal 377 verschiedene Berufscodes. Diese Datenmenge passt problemlos in den Arbeitsspeicher. Durch `code.toString()` wird zudem verhindert, dass Hadoops Wiederverwendung von `Text`-Objekten die gespeicherten Werte überschreibt.
+* **Warum `HashSet` in `DistinctReduceClass`?** Im vorliegenden Datensatz gibt es pro Monat maximal 377 verschiedene Berufscodes. Diese Datenmenge passt problemlos in den Arbeitsspeicher. Durch `code.toString()` wird zudem verhindert, dass Hadoops Wiederverwendung von `Text`-Objekten die gespeicherten Werte überschreibt.
 * **Warum kein Combiner bei `AverageReduceClass`?** Der Durchschnitt von Teildurchschnitten entspricht im Allgemeinen nicht dem Gesamtdurchschnitt. Daher darf die Durchschnittsbildung erst im Reducer erfolgen.
 * **`Locale.ROOT` bei der Formatierung:** Stellt sicher, dass immer ein Punkt (z. B. `351.00`) als Dezimaltrennzeichen verwendet wird, unabhängig von den Spracheinstellungen der VM. Das ist notwendig, damit `SortMapClass` den Wert fehlerfrei mit `Double.parseDouble(...)` einlesen kann.
 * **Warum ein eigener Sort-Job mit `DescendingComparator`?** Hadoop sortiert in der Shuffle-Phase ausschließlich nach dem Key. Da die gezählten bzw. gemittelten Werte erst nach dem Reduce feststehen, tauscht `SortMapClass` Key und Value. `DoubleWritable` deckt sowohl die Ganzzahlen (`yearmonth`) als auch die Kommazahlen (`month`) ab.
@@ -35,3 +35,22 @@ Zur gezielten Überprüfung von Distinct-Zählung, Wien-Filter, Durchschnittsbil
   2020-01	4
   2019-01	2
   2019-02	2
+
+  ```
+
+* **Durchschnitt (`month`):**
+  * Januar: (2 + 4) / 2 = 3.00
+  * Februar: 2 / 1 = 2.00
+
+  ```text
+  01    3.00
+  02    2.00
+  ```
+
+## Testlauf auf der FH-VM
+
+Der von Birgit erstellte Testdatensatz wurde von Oleh
+in beiden Modi auf der FH-VM erfolgreich getestet.
+Alle tatsächlichen Ergebnisse stimmen mit den erwarteten Werten überein.
+
+![Reducer-Test](screenshots/reducer-test-success.png)
