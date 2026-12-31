@@ -70,3 +70,11 @@ Werden nach der Ausführung und Überprüfung der MapReduce-Jobs ergänzt.
 ### Java-11-Kompatibilität und JAR-Verifikation
 
 ![JAR-Verifikation](docs/screenshots/jar-verification.png)
+
+### Integrationstest beider Modi
+
+![Integrationstest](docs/screenshots/integration-test-success.png)
+
+### Ergebnisse mit dem vollständigen Datensatz
+
+![Ergebnisse](docs/screenshots/full-dataset-results.png)
