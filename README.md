@@ -77,6 +77,10 @@ Die Ausgabeverzeichnisse dürfen vor der Ausführung noch nicht existieren.
 
 ## Projektdokumentation
 
+- [Finaler Gruppenbericht (PDF)](doku/Bericht_Gruppenarbeit1.pdf)
+- [Anleitung zur Ausführung](doku/Anleitung_VM_und_Abgabe.md)
+- [Gruppenmitglieder](doku/namen.txt)
+
 - [Mapper und CSV-Verarbeitung](docs/mapper.md)
 - [Reducer, Berechnungen und Sortierung](docs/reducer.md)
 - [Referenzergebnisse](docs/reference-results.md)
