@@ -1,11 +1,10 @@
-
 # Datenverarbeitung und Mapper
 
 **Verantwortlich:** Oleh Haievyi
 
 ## Lösungsweg
 
-Die Klasse `OffeneStellenMapper` liest die CSV-Datei zeilenweise ein.
+Die Klasse `DistinctMapClass` liest die CSV-Datei zeilenweise ein.
 Als Trennzeichen wird ein Semikolon verwendet.
 
 Für die Verarbeitung werden drei Spalten benötigt:
@@ -14,14 +13,15 @@ Für die Verarbeitung werden drei Spalten benötigt:
 - RGSCode
 - Berufscode
 
-Die Kopfzeile und unvollständige Datensätze werden ignoriert.
+Die Kopfzeile und ungültige Datensätze werden ignoriert.
 Datensätze aus Wien werden anhand des RGSCode ausgeschlossen.
 
-Das Datum wird in das Format `YYYY-MM` umgewandelt.
-Anschließend werden Jahr und Monat als Key und der Berufscode
-als Value an den Reducer weitergegeben.
+Das Datum wird mit `LocalDate` überprüft und anschließend
+in das Format `YYYY-MM` umgewandelt.
 
-### Beispiel
+Jahr und Monat werden als Key und der Berufscode als Value ausgegeben.
+
+## Beispiel
 
 Input: `31.01.2019;101;101-Eisenstadt;254;...;1`
 
@@ -30,18 +30,16 @@ Output:
 - Key: `2019-01`
 - Value: `254`
 
-## Überprüfung
+## Combiner
 
-Der Mapper wurde erfolgreich mit Java-11-Kompatibilität kompiliert.
-Die Überprüfung des erzeugten Bytecodes ergab Major Version 55.
-
-Die vollständige funktionale Überprüfung erfolgt nach der
-Integration mit dem Reducer und Driver.
+Die Klasse `DistinctCombineClass` entfernt doppelte Berufscodes
+pro Monat mithilfe eines HashSet bereits vor der Shuffle-Phase.
+Die endgültige Zählung erfolgt im Reducer.
 
 ## Funktionstest auf der FH-VM
 
-Der Mapper wurde mit einem Map-only Job unter Hadoop 3.5.0
-im LocalJobRunner-Modus mit HDFS erfolgreich getestet.
+Der ursprüngliche Mapper-Prototyp `OffeneStellenMapper`
+wurde zunächst separat mit einem Map-only Job getestet.
 
 | Counter | Erwartet | Erhalten |
 |---|---:|---:|
@@ -50,9 +48,13 @@ im LocalJobRunner-Modus mit HDFS erfolgreich getestet.
 | InvalidRows | 1 | 1 |
 | ViennaRows | 2 | 2 |
 
-Die Ausgabedaten entsprechen den erwarteten Key-Value-Paaren.
-Der Funktionstest wurde erfolgreich abgeschlossen.
+![Mapper-Test](screenshots/mapper-test-success.png)
 
-### Screenshot des Funktionstests
+Die Datumsvalidierung und CSV-Verarbeitung wurden anschließend
+in `DistinctMapClass` integriert.
 
-![Erfolgreicher Mapper-Test unter Hadoop mit HDFS](screenshots/mapper-test-success.png)
+Die finale Implementierung wurde mit Java-11-Kompatibilität
+kompiliert und in beiden Auswertungsmodi erfolgreich auf
+der FH-VM getestet.
+
+![Integrationstest](screenshots/integration-test-success.png)
